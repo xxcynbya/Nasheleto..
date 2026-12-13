@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Наше лето — история для двоих</title>
+<style>
+:root{--ink:#332b31;--cream:#fff8ed;--pink:#efb6b0;--rose:#b85f68;--gold:#e7bd77;--shadow:0 16px 45px #422b3530}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#211e27;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button{font:inherit;cursor:pointer;border:0}
+#app{min-height:100svh;display:grid;place-items:center;padding:12px}
+.shell{width:min(100%,1100px);background:#f9eddf;border:1px solid #fff8e6;border-radius:22px;overflow:hidden;box-shadow:0 24px 80px #0008}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#fff8ed}
+.brand{font-size:clamp(17px,3vw,23px);letter-spacing:.08em;color:#92515a}.chapter{font:12px Arial,sans-serif;color:#866e6b;letter-spacing:.1em;text-transform:uppercase}
+.stage-wrap{background:#302c36;padding:clamp(6px,1.5vw,16px)}
+.stage{position:relative;width:100%;aspect-ratio:16/9;max-height:68svh;min-height:250px;overflow:hidden;border-radius:13px;background:#edc89e;isolation:isolate}
+.scene{position:absolute;inset:0;transition:opacity .55s ease;pointer-events:none}
+.sky{position:absolute;inset:0 0 42%;background:linear-gradient(#f4bca7,#f8d7aa 65%,#eac58e)}
+.sun{position:absolute;width:14%;aspect-ratio:1;border-radius:50%;background:#ffe5a7;right:13%;top:12%;box-shadow:0 0 45px #ffe4a8aa}
+.hills{position:absolute;inset:38% -5% 25%;background:#9eae7a;clip-path:polygon(0 45%,18% 15%,37% 43%,56% 8%,78% 39%,100% 12%,100% 100%,0 100%)}
+.ground{position:absolute;inset:58% 0 0;background:linear-gradient(#8b9b68,#657c59)}
+.path{position:absolute;bottom:-12%;left:37%;width:30%;height:65%;background:#d9bd99;transform:skewX(-18deg);border-radius:50% 50% 0 0;opacity:.9}
+.house{position:absolute;bottom:32%;left:8%;width:31%;height:39%;background:#f2dfc6;border:5px solid #a76e5d;clip-path:polygon(0 25%,50% 0,100% 25%,100% 100%,0 100%)}
+.house:after{content:"";position:absolute;bottom:0;left:40%;width:22%;height:48%;background:#8c5a4d;border:3px solid #f7dfb8}
+.window{position:absolute;left:15%;top:37%;width:22%;height:25%;background:#9fc3c5;border:4px solid #fff0d6}
+.car{position:absolute;bottom:25%;right:13%;width:29%;height:15%;background:#eee5d9;border:4px solid #5b5360;border-radius:40% 32% 14% 14%;box-shadow:inset 0 -12px #b6a7a0;animation:idle 3s ease-in-out infinite}
+.car:before{content:"";position:absolute;left:22%;top:-54%;width:54%;height:65%;background:#d7d1c9;border:4px solid #5b5360;border-radius:45% 45% 0 0}
+.wheel{position:absolute;bottom:-24%;width:18%;aspect-ratio:1;border-radius:50%;background:#393640;border:5px solid #b9b1a9}.w1{left:15%}.w2{right:13%}
+@keyframes idle{50%{transform:translateY(-2px)}}
+.person{position:absolute;bottom:25%;width:8%;height:25%;min-width:30px;transition:left .45s ease,transform .3s}
+.person .head{position:absolute;left:23%;top:0;width:54%;aspect-ratio:1;border-radius:50%;background:#e8b18f;border:2px solid #704f4a}
+.person .head{overflow:visible}
+.person .head:before{content:"";position:absolute;left:23%;top:39%;width:5px;height:5px;border-radius:50%;background:#302426;box-shadow:12px 0 #302426, -2px -5px 0 -1px #704b42, 10px -5px 0 -1px #704b42}
+.person .head:after{content:"";position:absolute;left:42%;top:66%;width:8px;height:5px;border-bottom:2px solid #9c4e55;border-radius:50%}
+.person .face-nose{position:absolute;left:48%;top:52%;width:4px;height:6px;border-right:1.5px solid #b77c68;border-bottom:1px solid #b77c68;transform:rotate(25deg)}
+.person .blush{position:absolute;left:12%;top:59%;width:8px;height:4px;border-radius:50%;background:#d77e7c66;box-shadow:25px 0 #d77e7c66}
+.person.me .head{background:#efbd9d}
+.person.him .head{background:#d9a17f}
+.person.me .hair{height:48%;width:72%;left:13%;top:-12%;border-radius:55% 55% 38% 38%;background:#b65a37;box-shadow:-5px 10px 0 -1px #a64e35,5px 12px 0 -1px #a64e35}
+.person.him .hair{height:31%;width:70%;left:15%;top:-7%;border-radius:55% 55% 28% 28%;background:#30272a}
+.person.him .head:before{box-shadow:12px 0 #302426, -2px -5px 0 -1px #44302b, 10px -5px 0 -1px #44302b}
+.person.me .hair{background:#a64e35;height:39%;top:-9%;border-radius:55% 55% 35% 35%}
+.person.him .hair{background:#30282b;height:28%;top:-5%}
+.person .hair{position:absolute;left:18%;top:-4%;width:64%;height:30%;border-radius:50% 50% 30% 30%;background:#9a4938;z-index:2}
+.person .body{position:absolute;top:31%;left:12%;width:76%;height:48%;border-radius:12px 12px 5px 5px;background:#d88b88}
+.person .legs{position:absolute;bottom:0;left:22%;width:56%;height:25%;border-left:5px solid #554b53;border-right:5px solid #554b53}
+.person.him .hair{background:#342d31}.person.him .body{background:#526a72}
+#musicBtn{pointer-events:auto;position:absolute;top:12px;right:12px;z-index:4;border:1px solid #fff9;border-radius:22px;padding:7px 11px;background:#fff8eddd;color:#70474c;font:11px Arial,sans-serif}
+.kiss-mark{position:absolute;z-index:3;left:50%;top:31%;transform:translate(-50%,-50%);font-size:clamp(20px,4vw,42px);animation:heartFloat 1.7s ease-out infinite;pointer-events:none}
+.kiss-flash{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3}
+.kiss-flash .kiss-text{font:700 clamp(15px,2.4vw,25px) Arial;color:#fff8ed;text-shadow:0 3px 12px #9a455d;animation:kissPulse 1.2s ease-in-out infinite}
+@keyframes heartFloat{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-55px) scale(1.25)}}
+@keyframes kissPulse{50%{transform:scale(1.12)}}
+.person.kissing{transform:translateX(12px) scale(1.05)}
+.person.him.kissing{transform:translateX(-12px) scale(1.05)}
+.drive-scene{position:absolute;inset:0;background:linear-gradient(#efb99b 0 52%,#82936b 52%);overflow:hidden}
+.drive-road{position:absolute;left:24%;right:24%;bottom:-15%;height:62%;background:#bca58b;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.drive-car{position:absolute;left:28%;bottom:22%;width:44%;height:27%;background:#e6e0d7;border:5px solid #554b53;border-radius:25% 25% 12% 12%;box-shadow:inset 0 -18px #a8a09a}
+.drive-car:before{content:"";position:absolute;left:18%;top:-48%;width:64%;height:60%;background:#b8d0d0;border:5px solid #554b53;border-radius:40% 40% 0 0}
+.steering{position:absolute;left:57%;top:20%;width:46px;height:46px;border:6px solid #3c3538;border-radius:50%;z-index:3}
+.packing{position:absolute;inset:0;background:linear-gradient(90deg,#54434a,#8d6b69);display:flex;align-items:end;justify-content:center;gap:8%;padding-bottom:8%}
+.suitcase{width:17%;height:30%;background:#8c5961;border:4px solid #e8c9a9;border-radius:8px;position:relative}
+.suitcase:before{content:"";position:absolute;left:30%;top:-15%;width:40%;height:18%;border:4px solid #e8c9a9;border-bottom:0;border-radius:8px 8px 0 0}
+.packing-bed{width:38%;height:35%;background:#d6c3b4;border:7px solid #6f5255;border-radius:12px}
+.spider-room{position:absolute;inset:0;background:linear-gradient(90deg,#57444a,#9b7770)}
+.terrarium{position:absolute;right:14%;top:20%;width:35%;height:48%;border:7px solid #51474a;border-radius:9px;background:linear-gradient(#b8a78d 0 55%,#735d4e 55%);box-shadow:0 8px 22px #241a1c66}
+.terrarium:before{content:"";position:absolute;left:45%;top:38%;width:23px;height:23px;border-radius:50%;background:#392b2c;box-shadow:-10px -8px 0 -6px #392b2c,10px -8px 0 -6px #392b2c}
+.terrarium:after{content:"";position:absolute;left:49%;top:47%;width:4px;height:22px;background:#392b2c;box-shadow:-13px 10px 0 -1px #392b2c,13px 10px 0 -1px #392b2c,-17px 0 0 -1px #392b2c,17px 0 0 -1px #392b2c}
+
+.name-tag{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff8eddd;border-radius:20px;padding:3px 8px;font:11px Arial;color:#5a4248}
+.dog{position:absolute;bottom:24%;font-size:clamp(20px,4vw,36px);filter:drop-shadow(0 3px 2px #3335);animation:doggo 2s ease-in-out infinite}
+@keyframes doggo{50%{transform:translateY(-4px)}}
+.overlay{position:absolute;inset:0;background:linear-gradient(transparent 55%,#211b25a8);pointer-events:none}
+.scene-label{position:absolute;top:12px;left:14px;color:#fff8ed;font:12px Arial,sans-serif;letter-spacing:.12em;text-shadow:0 2px 6px #0008}
+.controls{pointer-events:auto;position:absolute;inset:auto 12px 12px;display:flex;justify-content:space-between;align-items:end;gap:8px;z-index:20;pointer-events:auto}
+.controls button,#musicBtn,.next,.close{position:relative;z-index:30;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#stage{touch-action:pan-y}
+.modal{z-index:100}
+.modal .card,.modal button{pointer-events:auto;touch-action:manipulation}
+.move{display:flex;gap:6px}.control{width:42px;height:42px;border-radius:50%;background:#fff8eddb;color:#664c50;font:700 18px Arial;box-shadow:0 4px 12px #0002}
+.action{padding:12px 18px;border-radius:30px;background:#fff0d8;color:#74464d;font:700 13px Arial;box-shadow:var(--shadow)}
+.panel{padding:14px 18px 17px;background:#fff8ed;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.quest small{display:block;font:700 10px Arial,sans-serif;letter-spacing:.16em;color:#b16b70;margin-bottom:5px}.quest strong{font-size:clamp(15px,2.4vw,19px);font-weight:normal}
+.hint{font:12px Arial,sans-serif;color:#8d7773;margin-top:5px}
+.next{padding:12px 18px;border-radius:25px;background:#a85e68;color:white;font:700 13px Arial,sans-serif}
+.modal{position:fixed;inset:0;background:#17151dcc;display:none;place-items:center;padding:18px;z-index:10}
+.modal.show{display:grid}.card{width:min(100%,560px);max-height:85svh;overflow:auto;background:#fff8ed;border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 8px;color:#9a5962;font-weight:normal}.card p{line-height:1.55}.close{float:right;background:#f1d9d2;color:#70474c;border-radius:20px;padding:8px 13px}
+.chat{display:flex;flex-direction:column;gap:9px;margin:16px 0;min-height:130px}
+.bubble{max-width:84%;padding:10px 13px;border-radius:15px;background:#f0dfd3;line-height:1.35;animation:pop .35s ease both;font:14px Arial,sans-serif}
+.bubble.me{align-self:flex-end;background:#e8c5c6}.bubble.him{align-self:flex-start;background:#e8e7d8}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.chat-actions{display:flex;justify-content:flex-end;gap:8px}
+/* Разные интерьеры: предметы комнаты меняются вместе со сценой */
+.room-detail{position:absolute;inset:0;pointer-events:none}
+.longdistance{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:3%;padding:7% 7% 12%;background:linear-gradient(135deg,#d9b8a2,#f4d8b8)}
+.home-card{position:relative;border:5px solid #f9ecdc;border-radius:14px;background:linear-gradient(#b8d2d0 0 42%,#c9b18f 42% 100%);box-shadow:0 10px 25px #3b263333}
+.home-card:before{content:"";position:absolute;left:22%;right:22%;bottom:22%;height:34%;background:#f0dfc7;border:4px solid #936d62;clip-path:polygon(0 25%,50% 0,100% 25%,100% 100%,0 100%)}
+.home-card:after{content:"";position:absolute;left:43%;bottom:22%;width:14%;height:17%;background:#936d62}
+.phone-chat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(38%,310px);height:77%;border:7px solid #39343b;border-radius:24px;background:#fff9ef;box-shadow:0 12px 35px #241b2866;display:flex;flex-direction:column;overflow:hidden}
+.phone-head{background:#a96b72;color:white;padding:9px;text-align:center;font:12px Arial}
+.phone-screen{flex:1;padding:12px 8px;background:#f5eee7;display:flex;flex-direction:column;justify-content:flex-end;gap:9px}
+.phone-bubble{max-width:85%;padding:8px 10px;border-radius:12px;background:#e4e0d5;font:11px Arial;color:#43363a}
+.phone-bubble.mine{align-self:flex-end;background:#eac8c7}
+.distance-caption{position:absolute;bottom:3%;left:0;right:0;text-align:center;font:clamp(10px,1.8vw,15px) Arial;color:#65464b;letter-spacing:.08em}
+.furniture{position:absolute;bottom:22%;border-radius:5px;box-shadow:0 7px 12px #30202a35}
+.furniture:after{content:"";position:absolute;inset:10% 12%;border:2px solid #ffffff45;border-radius:3px}
+.room-detail.bedroom{background:linear-gradient(90deg,#40333d,#66505a 48%,#453943)}
+.room-detail.bedroom:before{content:"";position:absolute;left:8%;top:12%;width:35%;height:34%;background:repeating-linear-gradient(135deg,#5b4653 0 12px,#493943 12px 24px);border:4px solid #342b34}
+.room-detail .bed{left:31%;width:36%;height:31%;background:#c9b3a5;border:7px solid #76565a}
+.room-detail .dresser{right:8%;width:17%;height:27%;background:#855f4d}
+.room-detail .tv{right:11%;bottom:51%;width:12%;height:12%;background:#24232a;border:4px solid #9c806d}
+.room-detail.kitchen{background:linear-gradient(90deg,#d4b88e,#f1dfbd)}
+.room-detail .counter{left:5%;width:90%;height:20%;background:#9b7860;border:5px solid #ead8b8}
+.room-detail .fridge{left:8%;bottom:41%;width:15%;height:43%;background:#e8e4d8;border:5px solid #9c9184}
+.room-detail .stove{left:29%;bottom:42%;width:19%;height:26%;background:#ded7c9;border:5px solid #87766a}
+.room-detail .table{right:12%;width:25%;height:17%;background:#9b7156}
+.room-detail.home{background:linear-gradient(90deg,#6e5960,#c6a58e)}
+.room-detail .sofa{left:10%;width:34%;height:22%;background:#b87979;border-radius:18px 18px 5px 5px}
+.room-detail .shelf{right:8%;width:16%;height:45%;background:repeating-linear-gradient(to bottom,#86664f 0 8px,#c3a17b 8px 12px)}
+.room-detail.road{background:linear-gradient(#efb99b 0 50%,#8c9a70 50% 68%,#5f7658 68%)}
+.room-detail.road:before{content:"";position:absolute;left:0;right:0;bottom:-12%;height:55%;background:#c5aa8b;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.room-detail.tambov{background:linear-gradient(90deg,#78646b,#c7a69b)}
+.room-detail.tambov:before{content:"";position:absolute;left:9%;top:9%;width:27%;height:37%;background:#a9c5c2;border:7px solid #f1dfc7}
+.room-detail.tambov .sofa{left:12%;width:34%;height:22%;background:#9b777c}
+.room-detail.tambov .shelf{right:8%;width:16%;height:45%;background:repeating-linear-gradient(to bottom,#765b50 0 8px,#d2b18a 8px 12px)}
+.message-note{font:12px Arial,sans-serif;color:#9b6569;margin-top:8px}
+@media(max-width:600px){#app{padding:0}.shell{border-radius:0;min-height:100svh;display:flex;flex-direction:column}.stage-wrap{padding:5px}.stage{aspect-ratio:4/3;min-height:260px;max-height:55svh}.panel{padding:12px;grid-template-columns:1fr}.next{justify-self:end}.top{padding:10px 13px}.control{width:38px;height:38px}.action{padding:10px 14px}}
+</style>
+</head>
+<body>
+<div id="app"><main class="shell">
+<header class="top"><div class="brand">НАШЕ ЛЕТО</div><div class="chapter" id="chapter">Глава 1 · Встреча</div></header>
+<div class="stage-wrap"><section class="stage" id="stage">
+<div class="scene" id="world">
+<div class="sky"></div><div class="sun"></div><div class="hills"></div><div class="ground"></div><div class="path"></div>
+<div class="house"><div class="window"></div></div>
+<div class="room-detail" id="roomDetail"></div><div id="specialProps"></div>
+<div class="car" id="car"><i class="wheel w1"></i><i class="wheel w2"></i></div>
+<div class="person me" id="me" style="left:42%"><span class="name-tag">Ты</span><i class="hair"></i><i class="head"><i class="face-nose"></i><i class="blush"></i></i><i class="body"></i><i class="legs"></i></div>
+<div class="person him" id="him" style="left:73%;display:none"><span class="name-tag">Он</span><i class="hair"></i><i class="head"><i class="face-nose"></i><i class="blush"></i></i><i class="body"></i><i class="legs"></i></div>
+<div class="dog" id="dog1" style="left:68%;display:none">🐕</div><div class="dog" id="dog2" style="left:76%;display:none">🐕</div>
+<div class="overlay"></div><div class="scene-label" id="sceneLabel">ОРЁЛ · ЛЕТНИЙ ВЕЧЕР</div><button id="musicBtn">♫ Включить музыку</button>
+<div class="controls"><div class="move"><button class="control" data-move="-1">←</button><button class="control" data-move="1">→</button></div><button class="action" id="act">ВЗАИМОДЕЙСТВОВАТЬ</button></div>
+</section></div>
+<section class="panel"><div class="quest"><small>ТЕКУЩЕЕ ЗАДАНИЕ</small><strong id="task">Подойди к машине</strong><div class="hint" id="hint">Он уже приехал. Сделай несколько шагов навстречу.</div></div><button class="next" id="next">ДАЛЬШЕ →</button></section>
+</main></div>
+<div class="modal" id="modal"><div class="card"><button class="close" id="close">Закрыть</button><h2 id="modalTitle">Сообщения</h2><p id="modalIntro"></p><div class="chat" id="chat"></div><div class="chat-actions"><button class="next" id="chatNext">Продолжить</button></div></div></div> <script>
+const chapters=[
+ {name:"Глава 1 · Встреча",place:"ОРЁЛ · ЛЕТНИЙ ВЕЧЕР",task:"Подойди к машине",hint:"Он уже приехал. Сделай несколько шагов навстречу.",scene:"outside",act:"Подойти к нему",
+ events:[
+  {kind:"chat",title:"Он уже приехал",lines:[["him","Я приехал. Выходи, я жду тебя ❤️"],["me","Я уже иду… не верится, что это правда."]]},
+  {kind:"scene",title:"Первая встреча",text:"Ты подходишь ближе. Он выходит из машины, и на секунду вы просто смотрите друг на друга — столько времени ждали этой минуты."},
+  {kind:"kiss",title:"Первый поцелуй",text:"Вы обнимаетесь, ваши лица сближаются, и вы нежно целуетесь. Вокруг будто на секунду становится тихо. Над вами появляются маленькие сердечки."},
+  {kind:"chat",title:"Наконец-то рядом",lines:[["him","Теперь не через экран. Я рядом."],["me","Иди сюда…"],["him","Я так долго ждал этого момента."]]}
+ ]},
+ {name:"Глава 2 · Первый вечер",place:"ОРЁЛ · ТВОЯ КОМНАТА",task:"Зайдите в комнату",hint:"Покажи ему свою комнату. Впереди ваш первый вечер вместе.",scene:"bedroom",act:"Осмотреть комнату",
+ events:[
+  {kind:"scene",title:"Дома",text:"Вы заходите в комнату. Знакомые вещи вокруг, но сегодня всё ощущается по-новому: он наконец здесь, рядом с тобой."},
+  {kind:"chat",title:"Первый вечер",lines:[["me","Я всё ещё не могу поверить, что ты здесь."],["him","А я не хочу никуда уходить."]]},
+  {kind:"scene",title:"Ужин и фильм",text:"Ты приносишь картошку с мясом. Он съедает всю тарелку, а потом вы устраиваетесь на кровати и включаете телевизор."}
+ ]},
+ {name:"Глава 3 · Утро вместе",place:"ОРЁЛ · КУХНЯ",task:"Пройдите на кухню",hint:"Вместе приготовьте сосиски с омлетом.",scene:"kitchen",act:"Приготовить завтрак",
+ events:[
+  {kind:"scene",title:"Доброе утро",text:"Вы просыпаетесь рядом. Он целует тебя в лоб и тихо спрашивает, хорошо ли ты спала."},
+  {kind:"chat",title:"Утренний разговор",lines:[["him","Доброе утро. Хорошо спала?"],["me","С тобой — особенно хорошо."],["him","Тогда давай приготовим завтрак."]]},
+  {kind:"scene",title:"Завтрак готов",text:"На столе — горячие сосиски и омлет. Вы завтракаете вместе и решаете провести весь день вдвоём."}
+ ]},
+ {name:"Глава 4 · Домашний день",place:"ОРЁЛ · ДОМ",task:"Проведите время вместе",hint:"Отдохните, посмотрите фильм и поиграйте с двумя таксами.",scene:"home",act:"Позвать собак",
+ events:[
+  {kind:"scene",title:"Тихое счастье",text:"Две таксы крутятся рядом, пока вы выбираете фильм. Чёрная собака устраивается поближе, рыжая требует внимания."},
+  {kind:"chat",title:"Маленькое счастье",lines:[["me","Кажется, я могла бы так провести всё лето."],["him","Я бы тоже. Особенно если рядом ты."]]},
+  {kind:"scene",title:"Булочки с корицей",text:"Вы вместе готовите булочки, смеётесь из-за муки и потом пьёте чай, пока дома пахнет выпечкой."}
+ ]},
+ {name:"Глава 5 · Снова расстояние",place:"ОРЁЛ ↔ ТАМБОВ · ПЕРЕПИСКА",task:"Посмотри, как вы общаетесь",hint:"Сообщения появляются в нужные моменты. Закрывай их, чтобы продолжить историю.",scene:"chat",act:"Открыть телефон",
+ events:[
+  {kind:"chat",title:"Вечернее сообщение",lines:[["him","Я уже соскучился."],["me","Мы же только вчера разговаривали."]]},
+  {kind:"scene",title:"Ваши вечера",text:"Дни идут. Вы созваниваетесь, играете вместе в Minecraft и Roblox, строите общий дом и делитесь мелочами дня."},
+  {kind:"chat",title:"Перед сном",lines:[["him","Всё равно скучаю."],["me","Люблю тебя очень сильно."],["him","А я тебя ещё сильнее. Скоро снова будем вместе."]]}
+ ]},
+ {name:"Глава 6 · Предложение",place:"ВИДЕОЗВОНОК · ВЕЧЕР",task:"Ответь на важный вопрос",hint:"Во время видеозвонка он хочет поговорить о вашем будущем.",scene:"chat",act:"Ответить на звонок",
+ events:[
+  {kind:"scene",title:"Видеозвонок",text:"Вы разговариваете как обычно, но сегодня он заметно волнуется. Кажется, он приготовил что-то важное."},
+  {kind:"chat",title:"Его предложение",lines:[["him","Может, хватит нам постоянно прощаться?"],["him","Я хочу, чтобы ты жила со мной. Переезжай ко мне в Тамбов."],["me","Ты серьёзно?.. Да. Я очень хочу."]]}
+ ]},  {name:"Глава 7 · Сборы",place:"ОРЁЛ · ТВОЯ КОМНАТА",task:"Собери любимые вещи",hint:"Одежда, косметика, украшения и всё, что хочется взять с собой.",scene:"bedroom",act:"Закончить сборы",
+ events:[
+  {kind:"scene",title:"Последние сборы",text:"Ты складываешь одежду, косметику, украшения и любимые мелочи в чемодан. Комната постепенно пустеет — впереди новая жизнь.",visual:"packing"},
+  {kind:"chat",title:"Он уже в пути",lines:[["me","Ну всё, кажется, я почти готова."],["him","Я уже выехал из Тамбова. Скоро буду ❤️"]]}
+ ]},
+ {name:"Глава 8 · Дорога",place:"ОРЁЛ → ТАМБОВ · ЛЕТО 2027",task:"Отправляйтесь в путь",hint:"Впереди дорога, музыка и ваша общая жизнь.",scene:"road",act:"Продолжить поездку",
+ events:[
+  {kind:"scene",title:"Он за рулём",text:"Он ведёт Saab по летней дороге из Орла в Тамбов. Ты сидишь рядом, чемоданы едут сзади, за окном проплывают поля и дорожные указатели.",visual:"driving"},
+  {kind:"chat",title:"Теперь вместе",lines:[["me","Представляешь, теперь мы будем так ездить постоянно?"],["him","Привыкай. Теперь я рядом."]]},
+  {kind:"scene",title:"Тамбов",text:"Город встречает вас вечерним светом. Расстояние осталось позади. Впереди — ваша общая жизнь."}
+ ]},
+ {name:"Глава 9 · Наш дом",place:"ТАМБОВ · НОВЫЙ ДОМ",task:"Осмотрись в новом доме",hint:"Вы дома. Впереди — много маленьких счастливых дней.",scene:"tambov",act:"Войти в дом",
+ events:[
+  {kind:"scene",title:"Добро пожаловать домой",text:"Вы заносите вещи. Он обнимает тебя и говорит, что теперь это и твой дом тоже."},
+  {kind:"chat",title:"Наш дом",lines:[["him","Теперь это и твой дом тоже."],["me","Наш дом."],["him","И наша жизнь. ❤️"]]},
+  {kind:"scene",title:"Знакомство с паучком",text:"В комнате стоит большой закрытый террариум. Внутри спокойно сидит его паучок-птицеед. Вы рассматриваете его издалека и придумываете ему имя.",visual:"spider"}
+ ]}
+];
+const $=id=>document.getElementById(id);
+let chapter=0,event=0,pos=42,locked=false,audioCtx=null,musicTimer=null,romantic=false;
+function startMusic(){
+ if(audioCtx){if(audioCtx.state==="suspended")audioCtx.resume();return}
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ audioCtx=new AC();
+ const master=audioCtx.createGain();master.gain.value=.032;master.connect(audioCtx.destination);
+ let step=0, timers=[];
+ const ambient=[
+  [196,246.94,293.66,392],[174.61,220,261.63,349.23],
+  [146.83,196,246.94,293.66],[164.81,207.65,246.94,329.63]
+ ];
+ const romanticChords=[
+  [261.63,329.63,392,523.25],[220,261.63,329.63,440],
+  [196,246.94,293.66,392],[174.61,220,261.63,349.23]
+ ];
+ function voice(freq,when,duration,volume,wave="sine",attack=.8){
+  const osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
+  osc.type=wave;osc.frequency.setValueAtTime(freq,when);
+  filter.type="lowpass";filter.frequency.value=1200;
+  gain.gain.setValueAtTime(.0001,when);
+  gain.gain.linearRampToValueAtTime(volume,when+attack);
+  gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+  osc.connect(filter);filter.connect(gain);gain.connect(master);
+  osc.start(when);osc.stop(when+duration+.03);
+ }
+ function bar(){
+  if(!audioCtx)return;
+  const now=audioCtx.currentTime, chords=romantic?romanticChords:ambient;
+  const chord=chords[step%chords.length];
+  chord.forEach((f,i)=>voice(f,now,3.8,.025/(i+1),"sine",1.3));
+  const melody=romantic?[chord[2]*2,chord[1]*2,chord[3]*1.5,chord[2]*2]:[chord[1]*2,chord[2]*1.5,chord[0]*2,chord[2]*2];
+  melody.forEach((f,i)=>voice(f,now+.35+i*.62,1.25,.012,"triangle",.04));
+  voice(chord[0]/2,now,3.5,.018,"sine",1.5);
+  step++;musicTimer=setTimeout(bar,3900);
+ }
+ bar();$("musicBtn").textContent="♫ Музыка включена";
+}
+function setRomantic(on){
+ romantic=on;
+ if(audioCtx){if(musicTimer)clearTimeout(musicTimer);musicTimer=null;bar();}
+}
+function kissSound(){if(!audioCtx)return;let now=audioCtx.currentTime;let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type="sine";o.frequency.setValueAtTime(620,now);o.frequency.exponentialRampToValueAtTime(280,now+.16);g.gain.setValueAtTime(.0001,now);g.gain.exponentialRampToValueAtTime(.09,now+.025);g.gain.exponentialRampToValueAtTime(.0001,now+.2);o.connect(g);g.connect(audioCtx.destination);o.start(now);o.stop(now+.22)}
+$("musicBtn").onclick=()=>{startMusic();if(audioCtx&&audioCtx.state==="suspended")audioCtx.resume();};
+function addFurniture(type,items){let root=$("roomDetail");root.className="room-detail "+type;root.innerHTML=items.map(x=>`<i class="furniture ${x}"></i>`).join("")} <!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Наше лето — история для двоих</title>
+<style>
+:root{--ink:#332b31;--cream:#fff8ed;--pink:#efb6b0;--rose:#b85f68;--gold:#e7bd77;--shadow:0 16px 45px #422b3530}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#211e27;color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+button{font:inherit;cursor:pointer;border:0}
+#app{min-height:100svh;display:grid;place-items:center;padding:12px}
+.shell{width:min(100%,1100px);background:#f9eddf;border:1px solid #fff8e6;border-radius:22px;overflow:hidden;box-shadow:0 24px 80px #0008}
+.top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#fff8ed}
+.brand{font-size:clamp(17px,3vw,23px);letter-spacing:.08em;color:#92515a}.chapter{font:12px Arial,sans-serif;color:#866e6b;letter-spacing:.1em;text-transform:uppercase}
+.stage-wrap{background:#302c36;padding:clamp(6px,1.5vw,16px)}
+.stage{position:relative;width:100%;aspect-ratio:16/9;max-height:68svh;min-height:250px;overflow:hidden;border-radius:13px;background:#edc89e;isolation:isolate}
+.scene{position:absolute;inset:0;transition:opacity .55s ease;pointer-events:none}
+.sky{position:absolute;inset:0 0 42%;background:linear-gradient(#f4bca7,#f8d7aa 65%,#eac58e)}
+.sun{position:absolute;width:14%;aspect-ratio:1;border-radius:50%;background:#ffe5a7;right:13%;top:12%;box-shadow:0 0 45px #ffe4a8aa}
+.hills{position:absolute;inset:38% -5% 25%;background:#9eae7a;clip-path:polygon(0 45%,18% 15%,37% 43%,56% 8%,78% 39%,100% 12%,100% 100%,0 100%)}
+.ground{position:absolute;inset:58% 0 0;background:linear-gradient(#8b9b68,#657c59)}
+.path{position:absolute;bottom:-12%;left:37%;width:30%;height:65%;background:#d9bd99;transform:skewX(-18deg);border-radius:50% 50% 0 0;opacity:.9}
+.house{position:absolute;bottom:32%;left:8%;width:31%;height:39%;background:#f2dfc6;border:5px solid #a76e5d;clip-path:polygon(0 25%,50% 0,100% 25%,100% 100%,0 100%)}
+.house:after{content:"";position:absolute;bottom:0;left:40%;width:22%;height:48%;background:#8c5a4d;border:3px solid #f7dfb8}
+.window{position:absolute;left:15%;top:37%;width:22%;height:25%;background:#9fc3c5;border:4px solid #fff0d6}
+.car{position:absolute;bottom:25%;right:13%;width:29%;height:15%;background:#eee5d9;border:4px solid #5b5360;border-radius:40% 32% 14% 14%;box-shadow:inset 0 -12px #b6a7a0;animation:idle 3s ease-in-out infinite}
+.car:before{content:"";position:absolute;left:22%;top:-54%;width:54%;height:65%;background:#d7d1c9;border:4px solid #5b5360;border-radius:45% 45% 0 0}
+.wheel{position:absolute;bottom:-24%;width:18%;aspect-ratio:1;border-radius:50%;background:#393640;border:5px solid #b9b1a9}.w1{left:15%}.w2{right:13%}
+@keyframes idle{50%{transform:translateY(-2px)}}
+.person{position:absolute;bottom:25%;width:8%;height:25%;min-width:30px;transition:left .45s ease,transform .3s}
+.person .head{position:absolute;left:23%;top:0;width:54%;aspect-ratio:1;border-radius:50%;background:#e8b18f;border:2px solid #704f4a}
+.person .head{overflow:visible}
+.person .head:before{content:"";position:absolute;left:23%;top:39%;width:5px;height:5px;border-radius:50%;background:#302426;box-shadow:12px 0 #302426, -2px -5px 0 -1px #704b42, 10px -5px 0 -1px #704b42}
+.person .head:after{content:"";position:absolute;left:42%;top:66%;width:8px;height:5px;border-bottom:2px solid #9c4e55;border-radius:50%}
+.person .face-nose{position:absolute;left:48%;top:52%;width:4px;height:6px;border-right:1.5px solid #b77c68;border-bottom:1px solid #b77c68;transform:rotate(25deg)}
+.person .blush{position:absolute;left:12%;top:59%;width:8px;height:4px;border-radius:50%;background:#d77e7c66;box-shadow:25px 0 #d77e7c66}
+.person.me .head{background:#efbd9d}
+.person.him .head{background:#d9a17f}
+.person.me .hair{height:48%;width:72%;left:13%;top:-12%;border-radius:55% 55% 38% 38%;background:#b65a37;box-shadow:-5px 10px 0 -1px #a64e35,5px 12px 0 -1px #a64e35}
+.person.him .hair{height:31%;width:70%;left:15%;top:-7%;border-radius:55% 55% 28% 28%;background:#30272a}
+.person.him .head:before{box-shadow:12px 0 #302426, -2px -5px 0 -1px #44302b, 10px -5px 0 -1px #44302b}
+.person.me .hair{background:#a64e35;height:39%;top:-9%;border-radius:55% 55% 35% 35%}
+.person.him .hair{background:#30282b;height:28%;top:-5%}
+.person .hair{position:absolute;left:18%;top:-4%;width:64%;height:30%;border-radius:50% 50% 30% 30%;background:#9a4938;z-index:2}
+.person .body{position:absolute;top:31%;left:12%;width:76%;height:48%;border-radius:12px 12px 5px 5px;background:#d88b88}
+.person .legs{position:absolute;bottom:0;left:22%;width:56%;height:25%;border-left:5px solid #554b53;border-right:5px solid #554b53}
+.person.him .hair{background:#342d31}.person.him .body{background:#526a72}
+#musicBtn{pointer-events:auto;position:absolute;top:12px;right:12px;z-index:4;border:1px solid #fff9;border-radius:22px;padding:7px 11px;background:#fff8eddd;color:#70474c;font:11px Arial,sans-serif}
+.kiss-mark{position:absolute;z-index:3;left:50%;top:31%;transform:translate(-50%,-50%);font-size:clamp(20px,4vw,42px);animation:heartFloat 1.7s ease-out infinite;pointer-events:none}
+.kiss-flash{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:3}
+.kiss-flash .kiss-text{font:700 clamp(15px,2.4vw,25px) Arial;color:#fff8ed;text-shadow:0 3px 12px #9a455d;animation:kissPulse 1.2s ease-in-out infinite}
+@keyframes heartFloat{0%{opacity:0;transform:translate(-50%,10px) scale(.7)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-55px) scale(1.25)}}
+@keyframes kissPulse{50%{transform:scale(1.12)}}
+.person.kissing{transform:translateX(12px) scale(1.05)}
+.person.him.kissing{transform:translateX(-12px) scale(1.05)}
+.drive-scene{position:absolute;inset:0;background:linear-gradient(#efb99b 0 52%,#82936b 52%);overflow:hidden}
+.drive-road{position:absolute;left:24%;right:24%;bottom:-15%;height:62%;background:#bca58b;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.drive-car{position:absolute;left:28%;bottom:22%;width:44%;height:27%;background:#e6e0d7;border:5px solid #554b53;border-radius:25% 25% 12% 12%;box-shadow:inset 0 -18px #a8a09a}
+.drive-car:before{content:"";position:absolute;left:18%;top:-48%;width:64%;height:60%;background:#b8d0d0;border:5px solid #554b53;border-radius:40% 40% 0 0}
+.steering{position:absolute;left:57%;top:20%;width:46px;height:46px;border:6px solid #3c3538;border-radius:50%;z-index:3}
+.packing{position:absolute;inset:0;background:linear-gradient(90deg,#54434a,#8d6b69);display:flex;align-items:end;justify-content:center;gap:8%;padding-bottom:8%}
+.suitcase{width:17%;height:30%;background:#8c5961;border:4px solid #e8c9a9;border-radius:8px;position:relative}
+.suitcase:before{content:"";position:absolute;left:30%;top:-15%;width:40%;height:18%;border:4px solid #e8c9a9;border-bottom:0;border-radius:8px 8px 0 0}
+.packing-bed{width:38%;height:35%;background:#d6c3b4;border:7px solid #6f5255;border-radius:12px}
+.spider-room{position:absolute;inset:0;background:linear-gradient(90deg,#57444a,#9b7770)}
+.terrarium{position:absolute;right:14%;top:20%;width:35%;height:48%;border:7px solid #51474a;border-radius:9px;background:linear-gradient(#b8a78d 0 55%,#735d4e 55%);box-shadow:0 8px 22px #241a1c66}
+.terrarium:before{content:"";position:absolute;left:45%;top:38%;width:23px;height:23px;border-radius:50%;background:#392b2c;box-shadow:-10px -8px 0 -6px #392b2c,10px -8px 0 -6px #392b2c}
+.terrarium:after{content:"";position:absolute;left:49%;top:47%;width:4px;height:22px;background:#392b2c;box-shadow:-13px 10px 0 -1px #392b2c,13px 10px 0 -1px #392b2c,-17px 0 0 -1px #392b2c,17px 0 0 -1px #392b2c}
+
+.name-tag{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff8eddd;border-radius:20px;padding:3px 8px;font:11px Arial;color:#5a4248}
+.dog{position:absolute;bottom:24%;font-size:clamp(20px,4vw,36px);filter:drop-shadow(0 3px 2px #3335);animation:doggo 2s ease-in-out infinite}
+@keyframes doggo{50%{transform:translateY(-4px)}}
+.overlay{position:absolute;inset:0;background:linear-gradient(transparent 55%,#211b25a8);pointer-events:none}
+.scene-label{position:absolute;top:12px;left:14px;color:#fff8ed;font:12px Arial,sans-serif;letter-spacing:.12em;text-shadow:0 2px 6px #0008}
+.controls{pointer-events:auto;position:absolute;inset:auto 12px 12px;display:flex;justify-content:space-between;align-items:end;gap:8px;z-index:20;pointer-events:auto}
+.controls button,#musicBtn,.next,.close{position:relative;z-index:30;pointer-events:auto;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#stage{touch-action:pan-y}
+.modal{z-index:100}
+.modal .card,.modal button{pointer-events:auto;touch-action:manipulation}
+.move{display:flex;gap:6px}.control{width:42px;height:42px;border-radius:50%;background:#fff8eddb;color:#664c50;font:700 18px Arial;box-shadow:0 4px 12px #0002}
+.action{padding:12px 18px;border-radius:30px;background:#fff0d8;color:#74464d;font:700 13px Arial;box-shadow:var(--shadow)}
+.panel{padding:14px 18px 17px;background:#fff8ed;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}
+.quest small{display:block;font:700 10px Arial,sans-serif;letter-spacing:.16em;color:#b16b70;margin-bottom:5px}.quest strong{font-size:clamp(15px,2.4vw,19px);font-weight:normal}
+.hint{font:12px Arial,sans-serif;color:#8d7773;margin-top:5px}
+.next{padding:12px 18px;border-radius:25px;background:#a85e68;color:white;font:700 13px Arial,sans-serif}
+.modal{position:fixed;inset:0;background:#17151dcc;display:none;place-items:center;padding:18px;z-index:10}
+.modal.show{display:grid}.card{width:min(100%,560px);max-height:85svh;overflow:auto;background:#fff8ed;border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+.card h2{margin:0 0 8px;color:#9a5962;font-weight:normal}.card p{line-height:1.55}.close{float:right;background:#f1d9d2;color:#70474c;border-radius:20px;padding:8px 13px}
+.chat{display:flex;flex-direction:column;gap:9px;margin:16px 0;min-height:130px}
+.bubble{max-width:84%;padding:10px 13px;border-radius:15px;background:#f0dfd3;line-height:1.35;animation:pop .35s ease both;font:14px Arial,sans-serif}
+.bubble.me{align-self:flex-end;background:#e8c5c6}.bubble.him{align-self:flex-start;background:#e8e7d8}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.chat-actions{display:flex;justify-content:flex-end;gap:8px}
+/* Разные интерьеры: предметы комнаты меняются вместе со сценой */
+.room-detail{position:absolute;inset:0;pointer-events:none}
+.longdistance{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;gap:3%;padding:7% 7% 12%;background:linear-gradient(135deg,#d9b8a2,#f4d8b8)}
+.home-card{position:relative;border:5px solid #f9ecdc;border-radius:14px;background:linear-gradient(#b8d2d0 0 42%,#c9b18f 42% 100%);box-shadow:0 10px 25px #3b263333}
+.home-card:before{content:"";position:absolute;left:22%;right:22%;bottom:22%;height:34%;background:#f0dfc7;border:4px solid #936d62;clip-path:polygon(0 25%,50% 0,100% 25%,100% 100%,0 100%)}
+.home-card:after{content:"";position:absolute;left:43%;bottom:22%;width:14%;height:17%;background:#936d62}
+.phone-chat{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(38%,310px);height:77%;border:7px solid #39343b;border-radius:24px;background:#fff9ef;box-shadow:0 12px 35px #241b2866;display:flex;flex-direction:column;overflow:hidden}
+.phone-head{background:#a96b72;color:white;padding:9px;text-align:center;font:12px Arial}
+.phone-screen{flex:1;padding:12px 8px;background:#f5eee7;display:flex;flex-direction:column;justify-content:flex-end;gap:9px}
+.phone-bubble{max-width:85%;padding:8px 10px;border-radius:12px;background:#e4e0d5;font:11px Arial;color:#43363a}
+.phone-bubble.mine{align-self:flex-end;background:#eac8c7}
+.distance-caption{position:absolute;bottom:3%;left:0;right:0;text-align:center;font:clamp(10px,1.8vw,15px) Arial;color:#65464b;letter-spacing:.08em}
+.furniture{position:absolute;bottom:22%;border-radius:5px;box-shadow:0 7px 12px #30202a35}
+.furniture:after{content:"";position:absolute;inset:10% 12%;border:2px solid #ffffff45;border-radius:3px}
+.room-detail.bedroom{background:linear-gradient(90deg,#40333d,#66505a 48%,#453943)}
+.room-detail.bedroom:before{content:"";position:absolute;left:8%;top:12%;width:35%;height:34%;background:repeating-linear-gradient(135deg,#5b4653 0 12px,#493943 12px 24px);border:4px solid #342b34}
+.room-detail .bed{left:31%;width:36%;height:31%;background:#c9b3a5;border:7px solid #76565a}
+.room-detail .dresser{right:8%;width:17%;height:27%;background:#855f4d}
+.room-detail .tv{right:11%;bottom:51%;width:12%;height:12%;background:#24232a;border:4px solid #9c806d}
+.room-detail.kitchen{background:linear-gradient(90deg,#d4b88e,#f1dfbd)}
+.room-detail .counter{left:5%;width:90%;height:20%;background:#9b7860;border:5px solid #ead8b8}
+.room-detail .fridge{left:8%;bottom:41%;width:15%;height:43%;background:#e8e4d8;border:5px solid #9c9184}
+.room-detail .stove{left:29%;bottom:42%;width:19%;height:26%;background:#ded7c9;border:5px solid #87766a}
+.room-detail .table{right:12%;width:25%;height:17%;background:#9b7156}
+.room-detail.home{background:linear-gradient(90deg,#6e5960,#c6a58e)}
+.room-detail .sofa{left:10%;width:34%;height:22%;background:#b87979;border-radius:18px 18px 5px 5px}
+.room-detail .shelf{right:8%;width:16%;height:45%;background:repeating-linear-gradient(to bottom,#86664f 0 8px,#c3a17b 8px 12px)}
+.room-detail.road{background:linear-gradient(#efb99b 0 50%,#8c9a70 50% 68%,#5f7658 68%)}
+.room-detail.road:before{content:"";position:absolute;left:0;right:0;bottom:-12%;height:55%;background:#c5aa8b;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%)}
+.room-detail.tambov{background:linear-gradient(90deg,#78646b,#c7a69b)}
+.room-detail.tambov:before{content:"";position:absolute;left:9%;top:9%;width:27%;height:37%;background:#a9c5c2;border:7px solid #f1dfc7}
+.room-detail.tambov .sofa{left:12%;width:34%;height:22%;background:#9b777c}
+.room-detail.tambov .shelf{right:8%;width:16%;height:45%;background:repeating-linear-gradient(to bottom,#765b50 0 8px,#d2b18a 8px 12px)}
+.message-note{font:12px Arial,sans-serif;color:#9b6569;margin-top:8px}
+@media(max-width:600px){#app{padding:0}.shell{border-radius:0;min-height:100svh;display:flex;flex-direction:column}.stage-wrap{padding:5px}.stage{aspect-ratio:4/3;min-height:260px;max-height:55svh}.panel{padding:12px;grid-template-columns:1fr}.next{justify-self:end}.top{padding:10px 13px}.control{width:38px;height:38px}.action{padding:10px 14px}}
+</style>
+</head>
+<body>
+<div id="app"><main class="shell">
+<header class="top"><div class="brand">НАШЕ ЛЕТО</div><div class="chapter" id="chapter">Глава 1 · Встреча</div></header>
+<div class="stage-wrap"><section class="stage" id="stage">
+<div class="scene" id="world">
+<div class="sky"></div><div class="sun"></div><div class="hills"></div><div class="ground"></div><div class="path"></div>
+<div class="house"><div class="window"></div></div>
+<div class="room-detail" id="roomDetail"></div><div id="specialProps"></div>
+<div class="car" id="car"><i class="wheel w1"></i><i class="wheel w2"></i></div>
+<div class="person me" id="me" style="left:42%"><span class="name-tag">Ты</span><i class="hair"></i><i class="head"><i class="face-nose"></i><i class="blush"></i></i><i class="body"></i><i class="legs"></i></div>
+<div class="person him" id="him" style="left:73%;display:none"><span class="name-tag">Он</span><i class="hair"></i><i class="head"><i class="face-nose"></i><i class="blush"></i></i><i class="body"></i><i class="legs"></i></div>
+<div class="dog" id="dog1" style="left:68%;display:none">🐕</div><div class="dog" id="dog2" style="left:76%;display:none">🐕</div>
+<div class="overlay"></div><div class="scene-label" id="sceneLabel">ОРЁЛ · ЛЕТНИЙ ВЕЧЕР</div><button id="musicBtn">♫ Включить музыку</button>
+<div class="controls"><div class="move"><button class="control" data-move="-1">←</button><button class="control" data-move="1">→</button></div><button class="action" id="act">ВЗАИМОДЕЙСТВОВАТЬ</button></div>
+</section></div>
+<section class="panel"><div class="quest"><small>ТЕКУЩЕЕ ЗАДАНИЕ</small><strong id="task">Подойди к машине</strong><div class="hint" id="hint">Он уже приехал. Сделай несколько шагов навстречу.</div></div><button class="next" id="next">ДАЛЬШЕ →</button></section>
+</main></div>
+<div class="modal" id="modal"><div class="card"><button class="close" id="close">Закрыть</button><h2 id="modalTitle">Сообщения</h2><p id="modalIntro"></p><div class="chat" id="chat"></div><div class="chat-actions"><button class="next" id="chatNext">Продолжить</button></div></div></div>
